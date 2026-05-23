@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: anticiber-postgres
+    environment:
+      POSTGRES_USER: anticiber
+      POSTGRES_PASSWORD: anticiber
+      POSTGRES_DB: anticiber
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anticiber -d anticiber"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: anticiber-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://anticiber:anticiber@db:5432/anticiber
+      CORS_ORIGINS: http://localhost:3000
+      DEMO_MODE: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: anticiber-frontend
+    env_file:
+      - .env
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+

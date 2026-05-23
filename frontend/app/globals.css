@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-slate-100 font-sans;
+  position: relative;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(42, 164, 244, 0.22), transparent 34%),
+    radial-gradient(circle at 85% 90%, rgba(239, 68, 68, 0.12), transparent 36%),
+    linear-gradient(130deg, #060b14, #091527 45%, #060b14 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(57, 90, 126, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 90, 126, 0.1) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1), transparent 78%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(transparent 96%, rgba(79, 125, 173, 0.06) 100%);
+  background-size: 100% 4px;
+  animation: scanline 8s linear infinite;
+}
+
+.panel {
+  @apply rounded-xl border border-border bg-panel/80 shadow-panel backdrop-blur-md;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(109, 164, 231, 0.08);
+  pointer-events: none;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto auto -30%;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(58, 152, 242, 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.panel:hover::after {
+  opacity: 1;
+}
+
+.panel-soft {
+  @apply panel;
+  background: linear-gradient(180deg, rgba(12, 21, 38, 0.88) 0%, rgba(12, 21, 38, 0.72) 100%);
+}
+
+.title-gradient {
+  background: linear-gradient(92deg, #dcefff 0%, #7dc2ff 38%, #8bd8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(86, 167, 243, 0.18),
+    0 0 30px rgba(28, 97, 160, 0.2);
+}
+
+.fade-up {
+  animation: fadeUp 420ms ease both;
+}
+
+.float-slow {
+  animation: floaty 8s ease-in-out infinite;
+}
+
+.badge-severity-baja {
+  @apply bg-low/20 text-low border border-low/40;
+}
+
+.badge-severity-media {
+  @apply bg-medium/20 text-medium border border-medium/40;
+}
+
+.badge-severity-alta {
+  @apply bg-high/20 text-high border border-high/40;
+}
+
+.badge-severity-critica {
+  @apply bg-critical/20 text-critical border border-critical/40;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes scanline {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
